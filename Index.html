@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For My Stormiiee 💕 | Happy New Year</title>
+  <!-- Cute Aesthetic Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@400;500;600;700&family=Pacifico&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================================================
+       THEME VARIABLES & SOFT PASTEL FAIRYCORE PALETTE
+       ============================================================ */
+    :root {
+      --pink-bg: #FFF0F5;
+      --pink-light: #FFD1DC;
+      --pink-mid: #FFB7C5;
+      --pink-deep: #FF8DA1;
+      --pink-rose: #E56B84;
+      --cream: #FFFDF9;
+      --cream-warm: #FFF8F0;
+      --daisy-yellow: #FFE082;
+      --daisy-gold: #F5B041;
+      --kraft-light: #E8CEB0;
+      --kraft-mid: #D4B28C;
+      --kraft-dark: #B8936C;
+      --text-main: #5D3F46;
+      --text-soft: #8A656E;
+      --shadow-soft: 0 20px 50px rgba(229, 107, 132, 0.18), 0 6px 18px rgba(255, 141, 161, 0.15);
+      --shadow-btn: 0 8px 20px rgba(255, 141, 161, 0.35);
+      /* Cute aesthetic font stacks with soft fallbacks */
+      --font-script: "Pacifico", "Caveat", "Brush Script MT", "Segoe Script", cursive;
+      --font-hand: "Caveat", "Segoe Script", "Apple Chancery", cursive;
+      --font-bubble: "Fredoka", "Quicksand", "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-serif: "Fredoka", "Quicksand", "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-sans: "Quicksand", "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      overflow-x: hidden;
+      font-family: var(--font-sans);
+      color: var(--text-main);
+      background-color: var(--pink-bg);
+    }
+
+    /* Soft rosy paper texture + gentle radial glow */
+    body {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 14px 48px;
+      background-image:
+        radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.9) 0%, rgba(255, 209, 220, 0.45) 40%, transparent 70%),
+        radial-gradient(circle at 80% 85%, rgba(255, 224, 130, 0.25) 0%, rgba(255, 183, 197, 0.38) 45%, transparent 75%),
+        radial-gradient(circle at 50% 50%, #FFF7FA 0%, #FFE4EC 100%),
+        repeating-radial-gradient(circle at 0 0, rgba(255, 141, 161, 0.03) 0, rgba(255, 141, 161, 0.03) 2px, transparent 2px, transparent 6px);
+      background-attachment: fixed;
+    }
+
+    /* ============================================================
+       FLOATING BACKGROUND FAIRY DUST, PETALS & HEARTS
+       ============================================================ */
+    #ambient-layer, #burst-layer {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    #burst-layer {
+      z-index: 50;
+    }
+
+    .ambient-item {
+      position: absolute;
+      bottom: -40px;
+      opacity: 0;
+      will-change: transform, opacity;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg) scale(0.7);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.78;
+      }
+      85% {
+        opacity: 0.65;
+      }
+      100% {
+        transform: translateY(-115vh) translateX(var(--drift, 35px)) rotate(var(--rot, 180deg)) scale(1.05);
+        opacity: 0;
+      }
+    }
+
+    .sparkle-dot {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, #FFFFFF 0%, rgba(255, 224, 130, 0.85) 55%, transparent 100%);
+      animation: twinkle ease-in-out infinite;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.15; transform: scale(0.6); }
+      50% { opacity: 0.95; transform: scale(1.25); }
+    }
+
+    .burst-particle {
+      position: fixed;
+      pointer-events: none;
+      will-change: transform, opacity;
+      z-index: 60;
+      animation: burstFly var(--dur, 1.3s) cubic-bezier(0.16, 0.84, 0.44, 1) forwards;
+    }
+
+    @keyframes burstFly {
+      0% {
+        transform: translate(0, 0) scale(0.4) rotate(0deg);
+        opacity: 1;
+      }
+      70% {
+        opacity: 0.95;
+      }
+      100% {
+        transform: translate(var(--tx), var(--ty)) scale(var(--sc, 1.15)) rotate(var(--rot, 260deg));
+        opacity: 0;
+      }
+    }
+
+    /* ============================================================
+       MAIN GLASSY / CREAM GREETING CARD CONTAINER
+       ============================================================ */
+    .card-shell {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 580px;
+      background: linear-gradient(165deg, rgba(255, 253, 249, 0.93) 0%, rgba(255, 244, 247, 0.89) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 2px solid rgba(255, 183, 197, 0.75);
+      border-radius: 34px;
+      box-shadow: var(--shadow-soft), inset 0 0 0 4px rgba(255, 255, 255, 0.65);
+      padding: 20px 18px 28px;
+      transition: transform 0.35s ease;
+    }
+
+    @media (min-width: 640px) {
+      .card-shell {
+        padding: 28px 34px 36px;
+        border-radius: 40px;
+      }
+    }
+
+    /* Top utility bar: pagination + sound toggle */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--pink-mid);
+      background: rgba(255, 253, 249, 0.9);
+      color: var(--pink-rose);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(255, 141, 161, 0.14);
+      transition: all 0.25s ease;
+    }
+
+    .pill-btn:hover {
+      background: var(--pink-light);
+      color: #C94D68;
+      transform: translateY(-1px);
+    }
+
+    .pill-btn:active {
+      transform: scale(0.95);
+    }
+
+    .note-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .note-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--pink-light);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .note-dot.active {
+      width: 22px;
+      background: var(--pink-deep);
+    }
+
+    /* ============================================================
+       HERO: CUTE DAISY BOUQUET ILLUSTRATION (REVEALED AFTER OPEN)
+       ============================================================ */
+    .bouquet-stage {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      margin: 22px auto 18px;
+      padding-top: 18px;
+      border-top: 1.5px dashed rgba(255, 183, 197, 0.55);
+      cursor: pointer;
+      user-select: none;
+      opacity: 0;
+      transform: translateY(24px) scale(0.92);
+    }
+
+    .bouquet-stage.revealed {
+      display: flex;
+      animation: revealBouquet 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes revealBouquet {
+      0% {
+        opacity: 0;
+        transform: translateY(28px) scale(0.88);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .bouquet-quote {
+      font-family: var(--font-hand);
+      font-size: clamp(1.35rem, 4.5vw, 1.72rem);
+      font-weight: 700;
+      color: #D95772;
+      text-align: center;
+      line-height: 1.35;
+      margin-bottom: 12px;
+      padding: 0 8px;
+      text-shadow: 0 2px 8px rgba(255, 183, 197, 0.45);
+    }
+
+    .bouquet-svg-wrap {
+      width: 315px;
+      max-width: 88vw;
+      animation: breatheFloat 4.2s ease-in-out infinite;
+      filter: drop-shadow(0 16px 26px rgba(229, 107, 132, 0.28));
+      transition: transform 0.25s ease;
+    }
+
+    .bouquet-stage:hover .bouquet-svg-wrap {
+      transform: scale(1.04);
+    }
+
+    .bouquet-stage:active .bouquet-svg-wrap {
+      transform: scale(0.96);
+    }
+
+    @keyframes breatheFloat {
+      0%, 100% { transform: translateY(0px) rotate(-0.8deg); }
+      50% { transform: translateY(-8px) rotate(1deg); }
+    }
+
+    .hero-hint {
+      font-size: 0.72rem;
+      color: var(--text-soft);
+      letter-spacing: 0.04em;
+      margin-top: 2px;
+      opacity: 0.85;
+    }
+
+    .recipient-header {
+      text-align: center;
+      margin: 6px 0 18px;
+    }
+
+    .recipient-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 209, 220, 0.45);
+      border: 1px dashed var(--pink-deep);
+      color: var(--pink-rose);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+    }
+
+    .main-title {
+      font-family: var(--font-script);
+      font-size: clamp(1.75rem, 5.2vw, 2.3rem);
+      font-weight: 400;
+      color: #D95772;
+      line-height: 1.3;
+      text-shadow: 0 2px 10px rgba(255, 183, 197, 0.6);
+      padding: 0 6px;
+    }
+
+    /* ============================================================
+       INTERACTIVE ENVELOPE & UNFOLDED LETTER EXPERIENCE
+       ============================================================ */
+    .letter-area {
+      position: relative;
+      width: 100%;
+      perspective: 1200px;
+      margin: 8px 0 22px;
+    }
+
+    /* Closed cute pink envelope */
+    .envelope-box {
+      position: relative;
+      width: 100%;
+      max-width: 390px;
+      height: 225px;
+      margin: 0 auto;
+      cursor: pointer;
+      transition: transform 0.35s ease, opacity 0.45s ease;
+    }
+
+    .envelope-box:hover {
+      transform: translateY(-4px) scale(1.015);
+    }
+
+    .env-back {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(145deg, #FFC4D1, #FFB1C2);
+      border-radius: 22px;
+      box-shadow: 0 14px 30px rgba(229, 107, 132, 0.25);
+      border: 2px solid #FFE4EC;
+    }
+
+    .env-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 126px;
+      background: linear-gradient(180deg, #FFD6E0 0%, #FFB7C5 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 96%);
+      transform-origin: top center;
+      transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 4;
+      border-top-left-radius: 20px;
+      border-top-right-radius: 20px;
+      filter: drop-shadow(0 4px 6px rgba(229, 107, 132, 0.22));
+    }
+
+    .env-pocket {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(31deg, #FFC2D1 49.5%, transparent 50%) 0 100% / 50.5% 100% no-repeat,
+        linear-gradient(-31deg, #FFC2D1 49.5%, transparent 50%) 100% 100% / 50.5% 100% no-repeat,
+        linear-gradient(to top, #FFD1DC 0%, #FFB7C5 55%, transparent 55%);
+      border-radius: 22px;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .env-letter-peek {
+      position: absolute;
+      left: 7%;
+      right: 7%;
+      top: 18px;
+      height: 140px;
+      background: var(--cream);
+      border-radius: 14px;
+      border: 1.5px dashed var(--pink-mid);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding-top: 18px;
+      transition: transform 0.6s ease 0.15s;
+    }
+
+    .env-letter-peek span {
+      font-family: var(--font-script);
+      font-size: 1.25rem;
+      color: var(--pink-rose);
+    }
+
+    .heart-seal {
+      position: absolute;
+      top: 96px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #FFADBC, #E56B84);
+      border: 3px solid #FFFDF9;
+      box-shadow: 0 6px 16px rgba(229, 107, 132, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.55rem;
+      z-index: 5;
+      transition: transform 0.4s ease, opacity 0.35s ease;
+      animation: sealPulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes sealPulse {
+      0%, 100% { transform: translateX(-50%) scale(1); }
+      50% { transform: translateX(-50%) scale(1.08); }
+    }
+
+    .env-caption {
+      position: absolute;
+      bottom: 18px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      z-index: 6;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #8A4A5A;
+      letter-spacing: 0.03em;
+    }
+
+    /* Open state transitions */
+    .envelope-box.opening .env-flap {
+      transform: rotateX(175deg);
+    }
+    .envelope-box.opening .heart-seal {
+      transform: translateX(-50%) scale(0.3);
+      opacity: 0;
+    }
+    .envelope-box.opening .env-letter-peek {
+      transform: translateY(-55px);
+    }
+
+    /* Revealed lined letter card */
+    .letter-card {
+      display: none;
+      width: 100%;
+      background-color: var(--cream);
+      border-radius: 26px;
+      border: 1.5px solid var(--pink-light);
+      box-shadow: 0 12px 32px rgba(229, 107, 132, 0.16);
+      padding: 26px 20px 24px;
+      position: relative;
+      overflow: hidden;
+      background-image:
+        linear-gradient(to right, rgba(255, 183, 197, 0.4) 1px, transparent 1px),
+        repeating-linear-gradient(
+          to bottom,
+          transparent 0px,
+          transparent 31px,
+          rgba(255, 183, 197, 0.28) 32px
+        );
+      background-size: 100% 100%, 100% 32px;
+      background-position: 28px 0, 0 58px;
+      transform-origin: top center;
+    }
+
+    @media (min-width: 640px) {
+      .letter-card {
+        padding: 32px 34px 28px;
+      }
+    }
+
+    .letter-card.show {
+      display: block;
+      animation: unfoldLetter 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes unfoldLetter {
+      0% {
+        opacity: 0;
+        transform: scaleY(0.2) translateY(-30px) rotateX(22deg);
+      }
+      100% {
+        opacity: 1;
+        transform: scaleY(1) translateY(0) rotateX(0deg);
+      }
+    }
+
+    .letter-top-decor {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1.5px dashed rgba(255, 141, 161, 0.45);
+    }
+
+    .letter-stamp {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--pink-rose);
+      background: #FFF0F5;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--pink-mid);
+    }
+
+    .letter-body {
+      font-family: var(--font-bubble);
+      font-weight: 400;
+      font-size: 1.03rem;
+      line-height: 1.88;
+      letter-spacing: 0.015em;
+      color: var(--text-main);
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      padding-left: 4px;
+    }
+
+    .letter-signoff {
+      margin-top: 22px;
+      text-align: right;
+      font-family: var(--font-script);
+      font-size: 1.55rem;
+      color: #D95772;
+      line-height: 1.35;
+    }
+
+    .letter-signoff {
+      margin-top: 22px;
+      text-align: right;
+      font-family: var(--font-script);
+      font-size: 1.75rem;
+      color: #D95772;
+      line-height: 1.3;
+    }
+
+    .fold-back-btn {
+      margin-top: 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: none;
+      border: none;
+      color: var(--text-soft);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+
+    .fold-back-btn:hover {
+      background: rgba(255, 209, 220, 0.4);
+      color: var(--pink-rose);
+    }
+
+    /* ============================================================
+       BOTTOM ACTION BAR
+       ============================================================ */
+    .actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .love-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      max-width: 280px;
+      padding: 14px 26px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #FF9EB2 0%, #FF7C98 100%);
+      color: #FFFFFF;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      box-shadow: var(--shadow-btn), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .love-btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 12px 26px rgba(255, 124, 152, 0.45);
+    }
+
+    .love-btn:active {
+      transform: scale(0.95);
+    }
+
+    .love-counter {
+      font-size: 0.78rem;
+      color: var(--text-soft);
+      font-weight: 500;
+    }
+
+    .footer-note {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 0.72rem;
+      color: rgba(138, 101, 110, 0.75);
+      z-index: 10;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating background layer (petals, mini daisies, hearts, fairy dust) -->
+  <div id="ambient-layer" aria-hidden="true"></div>
+  <!-- Interactive burst layer -->
+  <div id="burst-layer" aria-hidden="true"></div>
+
+  <!-- Main Fairycore Greeting Card -->
+  <main class="card-shell" id="cardShell">
+
+    <!-- Top controls: Switch Note & Sound Chime Toggle -->
+    <div class="top-bar">
+      <button type="button" class="pill-btn" id="switchNoteBtn" title="Switch to another sister's letter">
+        <span>💌</span>
+        <span>Switch Note</span>
+      </button>
+
+      <div class="note-dots" id="noteDots" aria-label="Note pagination"></div>
+
+      <button type="button" class="pill-btn" id="soundToggleBtn" aria-label="Toggle chime sound">
+        <span id="soundIcon">🔔</span>
+        <span id="soundLabel">Sound On</span>
+      </button>
+    </div>
+
+    <!-- Header Title -->
+    <header class="recipient-header" style="margin-top: 14px;">
+      <div class="recipient-badge" id="recipientBadge">For Stormiiee 🎀</div>
+      <h1 class="main-title" id="mainTitle">Happy New Year, My Stormiiee! ❤️😭</h1>
+    </header>
+
+    <!-- Interactive Envelope & Letter Reveal -->
+    <section class="letter-area">
+      <!-- Closed Envelope View -->
+      <div class="envelope-box" id="envelopeBox" role="button" tabindex="0" aria-label="Tap to open your letter">
+        <div class="env-back"></div>
+        <div class="env-letter-peek">
+          <span>A special note for you...</span>
+        </div>
+        <div class="env-pocket"></div>
+        <div class="env-flap"></div>
+        <div class="heart-seal" id="heartSeal">💕</div>
+        <div class="env-caption">Tap the heart seal to open your letter</div>
+      </div>
+
+      <!-- Opened Lined Letter Card View -->
+      <article class="letter-card" id="letterCard" aria-live="polite">
+        <div class="letter-top-decor">
+          <span class="letter-stamp" id="letterStamp">To: Stormiiee</span>
+          <span aria-hidden="true">🌼✨💕</span>
+        </div>
+        <div class="letter-body" id="letterBody"></div>
+        <div class="letter-signoff" id="letterSignOff"></div>
+        <button type="button" class="fold-back-btn" id="foldBackBtn">
+          <span>↩️</span>
+          <span>Close Envelope</span>
+        </button>
+      </article>
+    </section>
+
+    <!-- Cute Line + Larger Animated Daisy Bouquet SVG (Reveals after envelope opens!) -->
+    <div class="bouquet-stage" id="bouquetTrigger" role="button" tabindex="0" aria-label="Tap bouquet to send sparkles and hearts">
+      <p class="bouquet-quote">
+        Wese toh ap khud ek phool hain, par apke liye fresh animated daisies! 🌼💕
+      </p>
+      <div class="bouquet-svg-wrap">
+        <svg viewBox="0 0 300 265" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lush cute daisy bouquet wrapped in blush paper with a bow">
+          <defs>
+            <linearGradient id="kraftGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#F2DEC6" />
+              <stop offset="55%" stop-color="#E4C6A4" />
+              <stop offset="100%" stop-color="#CFA982" />
+            </linearGradient>
+            <linearGradient id="blushWrap" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFE4EC" />
+              <stop offset="100%" stop-color="#FFC2D1" />
+            </linearGradient>
+            <linearGradient id="ribbonGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#FF9EB2" />
+              <stop offset="100%" stop-color="#F26F8B" />
+            </linearGradient>
+          </defs>
+
+          <!-- Back Blush Tissue Paper -->
+          <path d="M45 122 Q82 40 150 56 Q218 40 255 122 L164 228 L136 228 Z" fill="url(#blushWrap)" stroke="#FFB7C5" stroke-width="2" />
+          <path d="M68 102 Q105 26 150 44 Q195 26 232 102 Z" fill="#FFFDF9" opacity="0.88" />
+
+          <!-- Stems & Soft Sage Leaves -->
+          <g stroke="#7FA682" stroke-width="4.5" stroke-linecap="round" fill="none">
+            <path d="M150 188 L100 100" />
+            <path d="M150 188 L150 74" />
+            <path d="M150 188 L200 100" />
+            <path d="M150 188 L74 130" />
+            <path d="M150 188 L226 130" />
+          </g>
+          <g fill="#9CC19E" opacity="0.92">
+            <ellipse cx="82" cy="118" rx="18" ry="8.5" transform="rotate(-35 82 118)" />
+            <ellipse cx="218" cy="118" rx="18" ry="8.5" transform="rotate(35 218 118)" />
+            <ellipse cx="122" cy="88" rx="15" ry="7.5" transform="rotate(-55 122 88)" />
+            <ellipse cx="178" cy="88" rx="15" ry="7.5" transform="rotate(55 178 88)" />
+          </g>
+
+          <!-- Daisy 1: Center Huge White Daisy -->
+          <g transform="translate(150,70)">
+            <g fill="#FFFDF9" stroke="#FFDCE5" stroke-width="1.2">
+              <ellipse rx="10" ry="25" transform="rotate(0) translate(0,-22)" />
+              <ellipse rx="10" ry="25" transform="rotate(36) translate(0,-22)" />
+              <ellipse rx="10" ry="25" transform="rotate(72) translate(0,-22)" />
+              <ellipse rx="10" ry="25" transform="rotate(108) translate(0,-22)" />
+              <ellipse rx="10" ry="25" transform="rotate(144) translate(0,-22)" />
+              <ellipse rx="10" ry="25" transform="rotate(180) translate(0,-22)" />
+              <ellipse rx="10" ry="25" transform="rotate(216) translate(0,-22)" />
+              <ellipse rx="10" ry="25" transform="rotate(252) translate(0,-22)" />
+              <ellipse rx="10" ry="25" transform="rotate(288) translate(0,-22)" />
+              <ellipse rx="10" ry="25" transform="rotate(324) translate(0,-22)" />
+            </g>
+            <circle r="15.5" fill="#FFE082" stroke="#F5B041" stroke-width="1.8" />
+            <circle cx="-4.5" cy="-4.5" r="4" fill="#FFF8DC" opacity="0.9" />
+            <circle cx="4" cy="3" r="2.2" fill="#F5B041" opacity="0.45" />
+          </g>
+
+          <!-- Daisy 2: Left Large Blush Pink Daisy -->
+          <g transform="translate(86,98) scale(1.06)">
+            <g fill="#FFDDE6" stroke="#FFB7C5" stroke-width="1.1">
+              <ellipse rx="9.5" ry="22" transform="rotate(0) translate(0,-20)" />
+              <ellipse rx="9.5" ry="22" transform="rotate(40) translate(0,-20)" />
+              <ellipse rx="9.5" ry="22" transform="rotate(80) translate(0,-20)" />
+              <ellipse rx="9.5" ry="22" transform="rotate(120) translate(0,-20)" />
+              <ellipse rx="9.5" ry="22" transform="rotate(160) translate(0,-20)" />
+              <ellipse rx="9.5" ry="22" transform="rotate(200) translate(0,-20)" />
+              <ellipse rx="9.5" ry="22" transform="rotate(240) translate(0,-20)" />
+              <ellipse rx="9.5" ry="22" transform="rotate(280) translate(0,-20)" />
+              <ellipse rx="9.5" ry="22" transform="rotate(320) translate(0,-20)" />
+            </g>
+            <circle r="13.5" fill="#FFE082" stroke="#F5B041" stroke-width="1.6" />
+            <circle cx="-3.5" cy="-3.5" r="3.4" fill="#FFF8DC" opacity="0.88" />
+          </g>
+
+          <!-- Daisy 3: Right Large Blush Pink Daisy -->
+          <g transform="translate(214,98) scale(1.06)">
+            <g fill="#FFDDE6" stroke="#FFB7C5" stroke-width="1.1">
+              <ellipse rx="9.5" ry="22" transform="rotate(18) translate(0,-20)" />
+              <ellipse rx="9.5" ry="22" transform="rotate(58) translate(0,-20)" />
+              <ellipse rx="9.5" ry="22" transform="rotate(98) translate(0,-20)" />
+              <ellipse rx="9.5" ry="22" transform="rotate(138) translate(0,-20)" />
+              <ellipse rx="9.5" ry="22" transform="rotate(178) translate(0,-20)" />
+              <ellipse rx="9.5" ry="22" transform="rotate(218) translate(0,-20)" />
+              <ellipse rx="9.5" ry="22" transform="rotate(258) translate(0,-20)" />
+              <ellipse rx="9.5" ry="22" transform="rotate(298) translate(0,-20)" />
+              <ellipse rx="9.5" ry="22" transform="rotate(338) translate(0,-20)" />
+            </g>
+            <circle r="13.5" fill="#FFE082" stroke="#F5B041" stroke-width="1.6" />
+            <circle cx="-3.5" cy="-3.5" r="3.4" fill="#FFF8DC" opacity="0.88" />
+          </g>
+
+          <!-- Medium Fuller White Daisies -->
+          <g transform="translate(122,126) scale(0.84)">
+            <g fill="#FFFDF9" stroke="#FFDCE5" stroke-width="1.1">
+              <ellipse rx="9" ry="20" transform="rotate(0) translate(0,-18)" />
+              <ellipse rx="9" ry="20" transform="rotate(45) translate(0,-18)" />
+              <ellipse rx="9" ry="20" transform="rotate(90) translate(0,-18)" />
+              <ellipse rx="9" ry="20" transform="rotate(135) translate(0,-18)" />
+              <ellipse rx="9" ry="20" transform="rotate(180) translate(0,-18)" />
+              <ellipse rx="9" ry="20" transform="rotate(225) translate(0,-18)" />
+              <ellipse rx="9" ry="20" transform="rotate(270) translate(0,-18)" />
+              <ellipse rx="9" ry="20" transform="rotate(315) translate(0,-18)" />
+            </g>
+            <circle r="12" fill="#FFE082" stroke="#F5B041" stroke-width="1.4" />
+            <circle cx="-3" cy="-3" r="2.8" fill="#FFF8DC" opacity="0.85" />
+          </g>
+          <g transform="translate(178,126) scale(0.84)">
+            <g fill="#FFFDF9" stroke="#FFDCE5" stroke-width="1.1">
+              <ellipse rx="9" ry="20" transform="rotate(22) translate(0,-18)" />
+              <ellipse rx="9" ry="20" transform="rotate(67) translate(0,-18)" />
+              <ellipse rx="9" ry="20" transform="rotate(112) translate(0,-18)" />
+              <ellipse rx="9" ry="20" transform="rotate(157) translate(0,-18)" />
+              <ellipse rx="9" ry="20" transform="rotate(202) translate(0,-18)" />
+              <ellipse rx="9" ry="20" transform="rotate(247) translate(0,-18)" />
+              <ellipse rx="9" ry="20" transform="rotate(292) translate(0,-18)" />
+              <ellipse rx="9" ry="20" transform="rotate(337) translate(0,-18)" />
+            </g>
+            <circle r="12" fill="#FFE082" stroke="#F5B041" stroke-width="1.4" />
+            <circle cx="-3" cy="-3" r="2.8" fill="#FFF8DC" opacity="0.85" />
+          </g>
+
+          <!-- Kraft Paper Cone Wrap -->
+          <path d="M74 142 Q150 162 226 142 L168 242 Q150 252 132 242 Z" fill="url(#kraftGrad)" stroke="#C69C72" stroke-width="2" />
+          <path d="M74 142 L152 198 L132 242 Z" fill="#F0D8BC" opacity="0.55" />
+          <path d="M226 142 L152 198 L168 242 Z" fill="#D5B18B" opacity="0.45" />
+
+          <!-- Cute Tiny Card Tucked in Bouquet -->
+          <g transform="translate(158, 92) rotate(13)">
+            <rect x="0" y="0" width="70" height="38" rx="7" fill="#FFFDF9" stroke="#FFB7C5" stroke-width="1.6" />
+            <text x="35" y="22" text-anchor="middle" font-family="Fredoka, Quicksand, sans-serif" font-size="9.5" font-weight="600" fill="#D95772">For my Sis 💕</text>
+          </g>
+
+          <!-- Ribbon Bow -->
+          <g transform="translate(150, 192)">
+            <!-- Tails -->
+            <path d="M-4 4 Q-24 28 -34 45 L-18 40 L-12 49 Q-2 26 0 8 Z" fill="url(#ribbonGrad)" />
+            <path d="M4 4 Q24 28 34 45 L18 40 L12 49 Q2 26 0 8 Z" fill="url(#ribbonGrad)" />
+            <!-- Loops -->
+            <path d="M0 0 C-28 -26 -48 6 -8 10 Z" fill="url(#ribbonGrad)" stroke="#FFF0F5" stroke-width="1.2" />
+            <path d="M0 0 C28 -26 48 6 8 10 Z" fill="url(#ribbonGrad)" stroke="#FFF0F5" stroke-width="1.2" />
+            <!-- Knot -->
+            <ellipse cx="0" cy="4" rx="10" ry="8" fill="#FF8DA1" stroke="#FFF0F5" stroke-width="1.4" />
+          </g>
+
+          <!-- Little Gold Sparkles around Bouquet -->
+          <g fill="#FFE082">
+            <path d="M48 68 L51 59 L54 68 L63 71 L54 74 L51 83 L48 74 L39 71 Z" opacity="0.92" />
+            <path d="M250 64 L252.5 57 L255 64 L262 66.5 L255 69 L252.5 76 L250 69 L243 66.5 Z" opacity="0.88" />
+            <circle cx="42" cy="118" r="3" opacity="0.72" />
+            <circle cx="258" cy="120" r="3" opacity="0.72" />
+          </g>
+        </svg>
+      </div>
+      <div class="hero-hint">✨ Tap the daisy bouquet for a sprinkle of love ✨</div>
+    </div>
+
+    <!-- Bottom Love Button -->
+    <div class="actions">
+      <button type="button" class="love-btn" id="sendLoveBtn">
+        <span>Tap to Send Love</span>
+        <span>💕</span>
+      </button>
+      <div class="love-counter" id="loveCounter">0 hugs &amp; petals sent</div>
+    </div>
+  </main>
+
+  <footer class="footer-note">
+    Made with warmth, daisies &amp; sparkles ✨
+  </footer>
+
+  <script>
+    /* ============================================================
+       EASY-TO-EDIT MULTI-SISTER CONFIG ARRAY
+       Add, edit, or reorder notes here anytime!
+       ============================================================ */
+    const sistersData = [
+      {
+        name: "Psyquiee",
+        title: "To My Dearest Psyquiee ✨",
+        message: `HAPPY NEW YEAR, MY PSYQUIEEEE! ❤️😭
+
+Okay, so here we are, entering another year, and honestly, I'm so happy that our paths crossed back in 2023. It's crazy to think how much time has passed and how someone who became a part of my life back then has turned into such an important person to me.
+
+We've come so far, and even though our friendship might not have the same number of years as some of my other friendships, that doesn't make it any less special. Sometimes it's not about how long you've known someone, but about how much they mean to u and how naturally they become a part of ur life.
+
+I'm genuinely grateful for all the memories, conversations, laughter, random nonsense and everything we've shared so far. I love having u around, and I'm so glad I get to call u my bestie and my sister.
+
+Thank u for being u, for being a part of my journey and for giving me so many little moments that I can look back on and smile about. I hope u know that u hold a very special place in my heart, and I genuinely appreciate having u in my life.
+
+As we enter this New Year, I wish u nothing but happiness, success, peace, good health and endless self-love. I hope this year gives u the courage to chase ur dreams, the confidence to believe in urself and the strength to overcome anything that comes ur way.
+
+May Allah bless u with everything your heart wishes for, protect u from every difficulty and surround u with people who genuinely value and appreciate u.
+
+I hope we make even more beautiful memories this year, have countless laughs, share endless tea and continue being the same crazy besties. 😭
+
+And yk what? I really hope that years from now, we'll look back at these days and laugh about all the silly things we used to do and talk about.
+
+I'm so glad 2023 brought u into my life, and I hope this friendship keeps growing stronger with every passing year.
+
+Love u so much, my Psyquiee! Here's to more years of friendship, more memories and more of us being absolutely unserious together. HAPPY NEW YEAR, UMMIII G! ❤️🫂`,
+        signOff: "With tons of love, Affan ❤️"
+      },
+      {
+        name: "Sparklesss",
+        title: "To My Dearest Sparklesss ✨",
+        message: `HAPPY NEW YEAR, MY SPARKLESSS! ✨😭❤️
+
+Another year, another chapter of our lives, and yet we're still here, being the same crazy people we've always been. 😭
+
+Honestly, it's so special to have someone in my life whom I've known since childhood. We've shared so many memories together, and I genuinely love every single one of them. From our childhood nonsense to our endless conversations, from the highs and lows to our little cat fights, we've literally experienced so much together.
+
+Sometimes I think about how we've grown up. Like, remember when we were just little kids? And now look at us, growing older, dealing with life and still finding ways to annoy each other. 😭 Time really flies, doesn't it?
+
+I just want u to know that you're so close to my heart, and I'm genuinely grateful to have u as both my cousin and my best friend. There's a different kind of comfort in having someone who has known u for so long, someone with whom u don't have to explain every little thing because they already know so much about u.
+
+And ofc, I absolutely love that I can share almost anything with u. The random conversations, the gossip, the laughter and all those little moments that might seem ordinary but actually make life so much more fun.
+
+Thank u for being a part of my life, for all the memories we've created and for being someone I can call my sister without even having to think twice.
+
+For this New Year, I wish u endless happiness, success, good health, peace and so much self-love. I hope u become more confident, recognise ur worth and never doubt how amazing u are. May Allah bless u with everything that's good for u and make this year full of beautiful surprises and opportunities.
+
+I hope u get to achieve everything you've been wishing for, and I hope life treats u with the kindness u deserve.
+
+And obviously, I hope we continue making memories, having our silly arguments, laughing until we can't breathe and creating more stories to remember when we're older.
+
+I love u so much, my Sparkles. No matter how much we grow up, you'll always be one of my favourite childhood people and an irreplaceable part of my life.
+
+Here's to another year of us, our madness and our never-ending sisterhood. HAPPY NEW YEAR, SPARKLESSS! LOVE U SO MUCH! ❤️😭🫂`,
+        signOff: "With tons of love, Affan ❤️"
+      }
+    ];
+
+    /* ============================================================
+       STATE & DOM ELEMENTS
+       ============================================================ */
+    let currentIndex = 0;
+    let isLetterOpen = false;
+    let soundEnabled = true;
+    let loveCount = 0;
+    let audioCtx = null;
+
+    const ambientLayer = document.getElementById("ambient-layer");
+    const burstLayer = document.getElementById("burst-layer");
+    const switchNoteBtn = document.getElementById("switchNoteBtn");
+    const noteDots = document.getElementById("noteDots");
+    const soundToggleBtn = document.getElementById("soundToggleBtn");
+    const soundIcon = document.getElementById("soundIcon");
+    const soundLabel = document.getElementById("soundLabel");
+    const bouquetTrigger = document.getElementById("bouquetTrigger");
+    const recipientBadge = document.getElementById("recipientBadge");
+    const mainTitle = document.getElementById("mainTitle");
+    const envelopeBox = document.getElementById("envelopeBox");
+    const heartSeal = document.getElementById("heartSeal");
+    const letterCard = document.getElementById("letterCard");
+    const letterStamp = document.getElementById("letterStamp");
+    const letterBody = document.getElementById("letterBody");
+    const letterSignOff = document.getElementById("letterSignOff");
+    const foldBackBtn = document.getElementById("foldBackBtn");
+    const sendLoveBtn = document.getElementById("sendLoveBtn");
+    const loveCounter = document.getElementById("loveCounter");
+
+    /* ============================================================
+       SOFT SYNTHESIZED WEB AUDIO MUSIC-BOX ("HAPPY NEW YEAR" TUNE)
+       ============================================================ */
+    let musicTimeoutIds = [];
+
+    function stopMusic() {
+      musicTimeoutIds.forEach((id) => clearTimeout(id));
+      musicTimeoutIds = [];
+    }
+
+    function playHappyNewYearMelody() {
+      if (!soundEnabled) return;
+      stopMusic();
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+
+        // Gentle music-box rendition of "Auld Lang Syne" (Happy New Year melody)
+        // [frequency in Hz, duration in beats]
+        const melody = [
+          [261.63, 1.0], // C4 - Should
+          [349.23, 1.5], // F4 - old
+          [349.23, 0.5], // F4 - ac-
+          [349.23, 1.0], // F4 - quain-
+          [440.00, 1.0], // A4 - tance
+          [392.00, 1.5], // G4 - be
+          [349.23, 0.5], // F4 - for-
+          [392.00, 1.0], // G4 - got
+          [440.00, 1.0], // A4 - and
+          [349.23, 1.5], // F4 - nev-
+          [349.23, 0.5], // F4 - er
+          [440.00, 1.0], // A4 - brought
+          [523.25, 1.0], // C5 - to
+          [587.33, 2.5], // D5 - mind...
+
+          [587.33, 0.5], // D5 - Should
+          [523.25, 1.5], // C5 - old
+          [440.00, 0.5], // A4 - ac-
+          [440.00, 1.0], // A4 - quain-
+          [349.23, 1.0], // F4 - tance
+          [392.00, 1.5], // G4 - be
+          [349.23, 0.5], // F4 - for-
+          [392.00, 1.0], // G4 - got
+          [440.00, 1.0], // A4 - and
+          [349.23, 1.5], // F4 - days
+          [293.66, 0.5], // D4 - of
+          [293.66, 1.0], // D4 - auld
+          [261.63, 1.0], // C4 - lang
+          [349.23, 2.5]  // F4 - syne!
+        ];
+
+        const beatSec = 0.42;
+        let offset = 0.08;
+
+        melody.forEach(([freq, beats]) => {
+          const startTime = audioCtx.currentTime + offset;
+          const dur = beats * beatSec;
+
+          // Warm music-box fundamental
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(freq, startTime);
+
+          gain.gain.setValueAtTime(0.0001, startTime);
+          gain.gain.exponentialRampToValueAtTime(0.09, startTime + 0.035);
+          gain.gain.exponentialRampToValueAtTime(0.0001, startTime + dur * 1.65);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(startTime);
+          osc.stop(startTime + dur * 1.75);
+
+          // Soft fairy sparkle overtone an octave higher
+          const over = audioCtx.createOscillator();
+          const overGain = audioCtx.createGain();
+          over.type = "sine";
+          over.frequency.setValueAtTime(freq * 2, startTime);
+
+          overGain.gain.setValueAtTime(0.0001, startTime);
+          overGain.gain.exponentialRampToValueAtTime(0.028, startTime + 0.02);
+          overGain.gain.exponentialRampToValueAtTime(0.0001, startTime + dur * 0.9);
+
+          over.connect(overGain);
+          overGain.connect(audioCtx.destination);
+          over.start(startTime);
+          over.stop(startTime + dur);
+
+          offset += dur;
+        });
+      } catch (err) {
+        // Silently ignore audio errors on restricted devices
+      }
+    }
+
+    function playChime(type = "open") {
+      if (!soundEnabled) return;
+      if (type === "open") {
+        playHappyNewYearMelody();
+        return;
+      }
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        const notes = type === "switch"
+          ? [587.33, 739.99, 880.0] // soft D major sparkle
+          : [659.25, 987.77]; // gentle heart chime
+
+        notes.forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now + idx * 0.085);
+
+          gain.gain.setValueAtTime(0.001, now + idx * 0.085);
+          gain.gain.exponentialRampToValueAtTime(0.08, now + idx * 0.085 + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.085 + 0.9);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          osc.start(now + idx * 0.085);
+          osc.stop(now + idx * 0.085 + 0.95);
+        });
+      } catch (err) {
+        // Silently ignore audio errors on restricted devices
+      }
+    }
+
+    /* ============================================================
+       RENDER NOTE & PAGINATION
+       ============================================================ */
+    function renderDots() {
+      noteDots.innerHTML = "";
+      sistersData.forEach((item, idx) => {
+        const dot = document.createElement("span");
+        dot.className = "note-dot" + (idx === currentIndex ? " active" : "");
+        dot.title = item.name;
+        dot.addEventListener("click", () => {
+          if (idx !== currentIndex) {
+            currentIndex = idx;
+            updateNoteUI(true);
+          }
+        });
+        noteDots.appendChild(dot);
+      });
+    }
+
+    function updateNoteUI(playFx = false) {
+      const data = sistersData[currentIndex];
+      recipientBadge.textContent = `For ${data.name} 🎀`;
+      mainTitle.textContent = data.title;
+      letterStamp.textContent = `To: ${data.name}`;
+      letterBody.textContent = data.message;
+      letterSignOff.textContent = data.signOff;
+      renderDots();
+
+      if (playFx) {
+        playChime("switch");
+        // If open, gently replay unfold animation
+        if (isLetterOpen) {
+          letterCard.classList.remove("show");
+          void letterCard.offsetWidth;
+          letterCard.classList.add("show");
+        }
+        const rect = switchNoteBtn.getBoundingClientRect();
+        spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 12);
+      }
+    }
+
+    /* ============================================================
+       ENVELOPE OPEN / FOLD LOGIC
+       ============================================================ */
+    function openLetter() {
+      if (isLetterOpen) return;
+      isLetterOpen = true;
+      playChime("open");
+
+      const sealRect = heartSeal.getBoundingClientRect();
+      spawnBurst(sealRect.left + sealRect.width / 2, sealRect.top + sealRect.height / 2, 26);
+
+      envelopeBox.classList.add("opening");
+      setTimeout(() => {
+        envelopeBox.style.display = "none";
+        letterCard.classList.add("show");
+        // Smoothly reveal the lush daisy bouquet at the end after letter opens
+        setTimeout(() => {
+          bouquetTrigger.classList.add("revealed");
+        }, 420);
+      }, 520);
+    }
+
+    function closeLetter() {
+      isLetterOpen = false;
+      stopMusic();
+      bouquetTrigger.classList.remove("revealed");
+      letterCard.classList.remove("show");
+      envelopeBox.style.display = "block";
+      requestAnimationFrame(() => {
+        envelopeBox.classList.remove("opening");
+      });
+    }
+
+    /* ============================================================
+       BACKGROUND AMBIENT PARTICLES (PETALS, HEARTS, DAISIES, DUST)
+       ============================================================ */
+    function createAmbientParticles() {
+      const glyphs = ["💕", "💗", "🌸", "🌼", "✨", "🤍", "🩷"];
+      const count = 22;
+
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement("span");
+        el.className = "ambient-item";
+        el.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
+        el.style.left = `${Math.random() * 100}%`;
+        el.style.fontSize = `${12 + Math.random() * 14}px`;
+        el.style.animationDuration = `${11 + Math.random() * 14}s`;
+        el.style.animationDelay = `${-Math.random() * 20}s`;
+        el.style.setProperty("--drift", `${(Math.random() - 0.5) * 90}px`);
+        el.style.setProperty("--rot", `${(Math.random() - 0.5) * 320}deg`);
+        ambientLayer.appendChild(el);
+      }
+
+      // Soft twinkling fairy dust dots
+      for (let i = 0; i < 18; i++) {
+        const dot = document.createElement("span");
+        dot.className = "sparkle-dot";
+        const size = 3 + Math.random() * 5;
+        dot.style.width = `${size}px`;
+        dot.style.height = `${size}px`;
+        dot.style.left = `${Math.random() * 100}%`;
+        dot.style.top = `${Math.random() * 100}%`;
+        dot.style.animationDuration = `${2.4 + Math.random() * 3.5}s`;
+        dot.style.animationDelay = `${Math.random() * 4}s`;
+        ambientLayer.appendChild(dot);
+      }
+    }
+
+    /* ============================================================
+       INTERACTIVE HEART & DAISY PETAL BURST
+       ============================================================ */
+    function spawnBurst(originX, originY, amount = 20) {
+      const items = ["💕", "💖", "🌸", "🌼", "✨", "🩷", "🫶"];
+      for (let i = 0; i < amount; i++) {
+        const p = document.createElement("span");
+        p.className = "burst-particle";
+        p.textContent = items[Math.floor(Math.random() * items.length)];
+        p.style.left = `${originX}px`;
+        p.style.top = `${originY}px`;
+        p.style.fontSize = `${14 + Math.random() * 16}px`;
+
+        const angle = (Math.PI * 2 * i) / amount + (Math.random() - 0.5) * 0.6;
+        const dist = 65 + Math.random() * 150;
+        const tx = Math.cos(angle) * dist;
+        const ty = Math.sin(angle) * dist - 45;
+
+        p.style.setProperty("--tx", `${tx}px`);
+        p.style.setProperty("--ty", `${ty}px`);
+        p.style.setProperty("--rot", `${(Math.random() - 0.5) * 420}deg`);
+        p.style.setProperty("--sc", `${0.9 + Math.random() * 0.65}`);
+        p.style.setProperty("--dur", `${0.95 + Math.random() * 0.65}s`);
+
+        burstLayer.appendChild(p);
+        setTimeout(() => p.remove(), 1700);
+      }
+    }
+
+    function sendLoveAction(e) {
+      loveCount++;
+      loveCounter.textContent = `${loveCount} hug${loveCount === 1 ? "" : "s"} & petals sent`;
+      playChime("love");
+
+      let x = window.innerWidth / 2;
+      let y = window.innerHeight / 2;
+      if (e && e.currentTarget) {
+        const rect = e.currentTarget.getBoundingClientRect();
+        x = rect.left + rect.width / 2;
+        y = rect.top + rect.height / 2;
+      }
+      spawnBurst(x, y, 24);
+    }
+
+    /* ============================================================
+       EVENT LISTENERS
+       ============================================================ */
+    envelopeBox.addEventListener("click", openLetter);
+    envelopeBox.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openLetter();
+      }
+    });
+
+    foldBackBtn.addEventListener("click", closeLetter);
+
+    switchNoteBtn.addEventListener("click", () => {
+      currentIndex = (currentIndex + 1) % sistersData.length;
+      updateNoteUI(true);
+    });
+
+    soundToggleBtn.addEventListener("click", () => {
+      soundEnabled = !soundEnabled;
+      soundIcon.textContent = soundEnabled ? "🔔" : "🔕";
+      soundLabel.textContent = soundEnabled ? "Sound On" : "Muted";
+      if (soundEnabled) {
+        if (isLetterOpen) {
+          playHappyNewYearMelody();
+        } else {
+          playChime("love");
+        }
+      } else {
+        stopMusic();
+      }
+    });
+
+    sendLoveBtn.addEventListener("click", sendLoveAction);
+
+    // Initialize everything on load
+    window.addEventListener("DOMContentLoaded", () => {
+      createAmbientParticles();
+      updateNoteUI(false);
+    });
+  </script>
+</body>
+</html>
